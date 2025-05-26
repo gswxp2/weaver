@@ -28,8 +28,8 @@ def check_and_start_weaver(solo, output_prefix):
         assert res, "weaver not started"
 
 solo = False 
-for qps in [15]:
-    for strategy in ["none"]:
+for qps in [5,10,15]:
+    for strategy in ["none","cpu","weaver"]:
         prefix = "res_weaver"
         os.system(f"mkdir -p {prefix}")
         # for methods in ["blocking","cpu-control-async","multi-stream","GPU-control","GPU-control-chunk"]

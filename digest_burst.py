@@ -5,6 +5,7 @@ import numpy as np
 import datasets as ds
 import pickle
 from transformers import AutoTokenizer
+# you can get it from https://github.com/HPMLL/BurstGPT/releases/download/v1.1/BurstGPT_without_fails_2.csv
 data = []
 data = pd.read_csv('BurstGPT_without_fails_2.csv')
 # filter model = GPT-4

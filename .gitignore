@@ -4,6 +4,6 @@
 MuxServe/examples/basic/mps/
 *.log
 *.png
-ae_exps/*/*.txt
+ae_exps/**/*.txt
 pytorch
 paper

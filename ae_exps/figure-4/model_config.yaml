@@ -1,11 +1,11 @@
-gpu_memory_utilization: 0.4
+gpu_memory_utilization: 0.39
 max_num_seqs: 256
 models:
 - model: meta-llama/Meta-Llama-3-8B
   model_dtype: bfloat16
   mps_percentage:
   - 100
-  - 50
+  - 90
   name: llm-0
   pipeline_parallel_size: 1
   placement:
@@ -16,7 +16,7 @@ models:
   model_dtype: bfloat16
   mps_percentage:
   - 100
-  - 50
+  - 90
   name: llm-1
   pipeline_parallel_size: 1
   placement:

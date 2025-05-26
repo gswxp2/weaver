@@ -1,4 +1,3 @@
-#assume you have conda/mamba installed to manage the environment
 yes |conda create -n muxserve python=3.10
 yes |conda create -n weaver python=3.10
 
@@ -25,5 +24,4 @@ conda activate weaver
 # CC=`which gcc-9` CXX=`which g++-9` CXXFLAGS='-Wno-maybe-uninitialized -Wno-uninitialized -Wno-free-nonheap-object -Wno-nonnull -I/usr/local/cuda-12.1/include -std=c++17' CFLAGS='-Wno-maybe-uninitialized -Wno-uninitialized -Wno-free-nonheap-object -Wno-nonnull -I/usr/local/cuda-12.1/include' USE_ROCM=0 TORCH_CUDA_ARCH_LIST="8.0" REL_WITH_DEB_INFO=1 USE_CUDA=1 MAX_JOBS=32 python setup.py develop
 mkdir ~/weaver/vllm/vllm/vllm_flash_attn/
 cd ~/weaver/vllm; pip3 install -r requirements-cuda.txt; VLLM_FLASH_ATTN_SRC_DIR=~/weaver/flash-attention python3 setup.py develop
-
 

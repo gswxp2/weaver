@@ -1,6 +1,11 @@
 import yaml
 import os
+import time
 dataset_name = os.sys.argv[1]
+try:
+    enable_cache = os.environ["ENABLE_CACHE"]
+except:
+    enable_cache = None
 file = os.path.expanduser("~/weaver/MuxServe/examples/basic/models.yaml")
 with open(file, 'r') as stream:
     try:
@@ -53,4 +58,32 @@ for rate in rates:
         yaml.dump(configs, open('model_config.yaml', 'w'))
         os.system(f"mkdir -p {dataset_name}/res_mux_{config}")
         # dump to local temp
-        os.system(f"bash test_mux.sh > {dataset_name}/res_mux_{config}/{rate}.txt")
+        # import time out
+        
+        if os.path.exists(f"{dataset_name}/res_mux_{config}/{rate}.txt") and enable_cache:
+            print(f"{dataset_name}/res_mux_{config}/{rate}.txt already exists, skip")
+            continue
+
+        def sub_thread():
+            os.system(f"bash test_mux.sh > {dataset_name}/res_mux_{config}/{rate}.txt")
+        while True:
+            import threading
+            thread = threading.Thread(target=sub_thread)
+            thread.start()
+            # if it running for 10 minutes
+            thread.join(timeout=600)
+            if thread.is_alive():
+                print("timeout, kill the thread")
+                os.system("killall -9 python3")
+                os.system("pgrep -f res_mux_mps | xargs kill -9")
+                os.system("pgrep -f res_mux_temporal | xargs kill -9")
+                os.system("pgrep -f test_mux.sh | xargs kill -9")
+                print("warning: thread is still running, kill it")
+                time.sleep(5)
+                continue
+            else:
+                print("thread finished")
+                break
+                
+            
+        

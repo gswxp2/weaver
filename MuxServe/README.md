@@ -50,7 +50,7 @@ We sample a workload from the [ShareGPT_V3](https://huggingface.co/datasets/anon
 
 ```shell
 python muxserve/muxsched/workload_utils.py \
-    --dataset-source ~/vllm-pipe/ShareGPT_V3_unfiltered_cleaned_split.json \
+    --dataset-source ~/weaver/ShareGPT_V3_unfiltered_cleaned_split.json \
     --workload_info_from_yaml True \
     --output-file examples/basic/sharedgpt_n3_rate_12_5_3.json \
     --model-yaml examples/basic/models.yaml
@@ -76,7 +76,7 @@ python -m muxserve.launch examples/basic/model_config.yaml \
     --nnodes=1 --node-rank=0 --master-addr=127.0.0.1 \
     --nproc_per_node=2 \
     --server-port 4145 --flexstore-port 50025 \
-    --mps-dir ~/vllm-pipe/examples/basic/mps/nvidia-mps \
+    --mps-dir ~/weaver/examples/basic/mps/nvidia-mps \
     --workload-file examples/basic/sharedgpt_n3_rate_12_5_3.json \
     2>&1 | tee log/muxserve_test.log
 ```

@@ -1,4 +1,4 @@
-gpu_memory_utilization: 0.4
+gpu_memory_utilization: 0.38
 max_num_seqs: 256
 models:
 - model: meta-llama/Meta-Llama-3-8B

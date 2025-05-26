@@ -2,10 +2,13 @@
 # Note that other subfigures in Figure 4 is conducted on the cloud L40s platform
 # The results will be in ~/weaver/ae_exps/figure-4/[burst|azure]/[hot|cold].png
 
+source ~/.bashrc
+eval "$(~/miniforge3/condabin/conda shell.bash hook)"
+
 cd ~/weaver/ae_exps/figure-4
 export HF_ENDPOINT=https://hf-mirror.com
 conda activate weaver
-# Not please don't use `python3`, otherwise it can be killed
+# Please don't use `python3`, otherwise it can be killed
 python driver_weaver.py burst
 python driver_weaver.py azure
 
@@ -50,4 +53,4 @@ cd ~/weaver/ae_exps/figure-6a
 export HF_ENDPOINT=https://hf-mirror.com
 conda activate weaver
 python driver_weaver.py
-python diges.py
+python digest.py

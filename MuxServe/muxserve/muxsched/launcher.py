@@ -33,7 +33,7 @@ def launch_flexserver_process(model_id,
     split_option = f"--split-by-model {split_by_model}" if split_by_model else ""
     runtime_profile_option = "--runtime-profile" if runtime_profile else ""
 
-    cmd = f"python -m torch.distributed.launch " \
+    cmd = f"python3 -m torch.distributed.launch " \
           f"--nnodes={nnodes} " \
           f"--nproc-per-node={nproc_per_node} " \
           f"--master-addr {master_addr} " \

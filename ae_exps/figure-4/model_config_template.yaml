@@ -1,7 +1,7 @@
 num_gpus: 2
 max_num_seqs: 256
 overload_threshold: 2
-gpu_memory_utilization: 0.40
+gpu_memory_utilization: 0.39
 #model: /home/gsw/.cache/huggingface/hub/models--meta-llama--Llama-2-7b-chat-hf/snapshots/f5db02db724555f92da89c216ac04704f23d4590
 models:
   -
